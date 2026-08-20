@@ -11,6 +11,22 @@ This is currently a **documentation and workflow scaffold**, not an application 
 
 Because there's no code yet, most work in this repo happens through the custom agents/skills below rather than through typical build/test commands. Once application code is added, this file should be updated with real build/lint/test commands and source architecture notes.
 
+## Repository (GitHub)
+
+This local scaffold corresponds to the GitHub repo below — use these details instead of re-running repo discovery.
+
+- Owner/repo: `Erik--Vink/icebreaker` (public, personal account, not an org)
+- Clone URL: `https://github.com/Erik--Vink/icebreaker.git`
+- Default branch: `main`
+- Wiki: `https://github.com/Erik--Vink/icebreaker/wiki` (has a `Home` page and a `Workshop-test-page`; wiki content is a separate git repo at `https://github.com/Erik--Vink/icebreaker.wiki.git`)
+
+## Issue tracker
+
+Issues for this project are filed on GitHub via the `github` MCP server (configured in `.mcp.json`, pointed at `https://api.githubcopilot.com/mcp`).
+
+- Repo: `Erik--Vink/icebreaker` (public, personal account)
+- Use `mcp__github__issue_write` with `method: "create"`, `owner: "Erik--Vink"`, `repo: "icebreaker"` to file new issues — no need to ask for owner/repo again.
+
 ## The planning workflow
 
 The repo is set up around a pipeline: **Impact Map → Feature Spec → Architecture Decision Records → Implementation Plan**. Each stage is backed by a dedicated agent or skill:
