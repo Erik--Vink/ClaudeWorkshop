@@ -110,6 +110,49 @@ describe('ConversationComponent', () => {
     expect(compiled.querySelector('.ended-notice')).toBeTruthy();
   });
 
+  it('renders a nudge distinct from the persona reply when a message has one (SC-003)', () => {
+    const mockSession: PracticeSession = {
+      id: 'abc-123',
+      context: 'feestje',
+      status: 'active',
+      createdAt: '2026-08-20T00:00:00Z',
+      messages: [
+        {
+          sender: 'user',
+          content: 'Hoe gaat het?',
+          sentAt: '2026-08-20T00:00:01Z',
+          nudge: {
+            triggerTypes: ['vlakke_vraag'],
+            explanation: 'De vraag was vlak.',
+            suggestion: 'Stel een open vraag.',
+          },
+        },
+        { sender: 'persona', content: 'Prima!', sentAt: '2026-08-20T00:00:02Z' },
+      ],
+    };
+    sessionApiSpy.sendMessage.and.returnValue(of(mockSession));
+
+    const { fixture, component } = createHost();
+    component.updateDraft('Hoe gaat het?');
+    component.send();
+    fixture.detectChanges();
+
+    const compiled: HTMLElement = fixture.nativeElement;
+    const nudgeEl = compiled.querySelector('.nudge');
+    expect(nudgeEl?.textContent).toContain('De vraag was vlak.');
+    expect(nudgeEl?.textContent).toContain('Stel een open vraag.');
+
+    const personaMessage = compiled.querySelector('.message--persona');
+    expect(personaMessage?.textContent?.trim()).toBe('Prima!');
+  });
+
+  it('does not render a nudge element when a message has none', () => {
+    const { fixture } = createHost();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.nudge')).toBeNull();
+  });
+
   it('end calls endSession and updates status/messages from the response', () => {
     const mockSession: PracticeSession = {
       id: 'abc-123',

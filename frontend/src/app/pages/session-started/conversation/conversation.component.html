@@ -11,6 +11,14 @@
         >
           {{ message.content }}
         </li>
+
+        @if (message.nudge; as nudge) {
+          <li class="nudge">
+            <span class="nudge__title">{{ text.nudgeTitle }}</span>
+            <p class="nudge__explanation">{{ nudge.explanation }}</p>
+            <p class="nudge__suggestion">{{ nudge.suggestion }}</p>
+          </li>
+        }
       }
     </ul>
   }

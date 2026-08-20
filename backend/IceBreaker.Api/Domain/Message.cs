@@ -16,6 +16,7 @@ public class Message
     public MessageSender Sender { get; private set; }
     public string Content { get; private set; } = null!;
     public DateTimeOffset SentAt { get; private set; }
+    public Nudge? Nudge { get; private set; }
 
     // EF Core requires a parameterless constructor for materialization.
     private Message()
@@ -37,5 +38,21 @@ public class Message
             Content = content,
             SentAt = DateTimeOffset.UtcNow,
         };
+    }
+
+    /// <summary>Attaches a coaching nudge to this message. Only ever valid for a user message (spec 009 §5.4).</summary>
+    public void AttachNudge(Nudge nudge)
+    {
+        if (Sender != MessageSender.User)
+        {
+            throw new NudgeValidationException("A Nudge can only be attached to a user message.");
+        }
+
+        if (Nudge is not null)
+        {
+            throw new NudgeValidationException("This message already has a nudge.");
+        }
+
+        Nudge = nudge;
     }
 }

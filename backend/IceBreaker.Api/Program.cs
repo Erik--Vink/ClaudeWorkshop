@@ -24,11 +24,13 @@ if (!string.IsNullOrWhiteSpace(builder.Configuration["Foundry:ApiKey"]))
 {
     builder.Services.AddScoped<IPersonaGenerator, FoundryPersonaGenerator>();
     builder.Services.AddScoped<IReplyGenerator, FoundryReplyGenerator>();
+    builder.Services.AddScoped<INudgeEvaluator, FoundryNudgeEvaluator>();
 }
 else
 {
     builder.Services.AddScoped<IPersonaGenerator, StubPersonaGenerator>();
     builder.Services.AddScoped<IReplyGenerator, StubReplyGenerator>();
+    builder.Services.AddScoped<INudgeEvaluator, StubNudgeEvaluator>();
 }
 
 builder.Services.AddCors(options =>

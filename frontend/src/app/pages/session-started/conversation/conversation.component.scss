@@ -36,6 +36,32 @@
   border: 1px solid var(--color-border);
 }
 
+.nudge {
+  max-width: 80%;
+  justify-self: start;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-tint);
+  border: 1px dashed var(--color-primary);
+  font-size: 0.9rem;
+}
+
+.nudge__title {
+  display: block;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  margin-bottom: 0.2rem;
+}
+
+.nudge__explanation {
+  margin: 0 0 0.2rem;
+}
+
+.nudge__suggestion {
+  margin: 0;
+  font-style: italic;
+}
+
 .ended-notice {
   color: var(--color-ink-muted);
   font-style: italic;

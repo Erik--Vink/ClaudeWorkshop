@@ -43,6 +43,37 @@ namespace IceBreaker.Api.Data.Migrations
                     b.ToTable("Messages", (string)null);
                 });
 
+            modelBuilder.Entity("IceBreaker.Api.Domain.Nudge", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Explanation")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Suggestion")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TriggerTypes")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MessageId")
+                        .IsUnique();
+
+                    b.ToTable("Nudges", (string)null);
+                });
+
             modelBuilder.Entity("IceBreaker.Api.Domain.Persona", b =>
                 {
                     b.Property<Guid>("Id")
@@ -123,6 +154,15 @@ namespace IceBreaker.Api.Data.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("IceBreaker.Api.Domain.Nudge", b =>
+                {
+                    b.HasOne("IceBreaker.Api.Domain.Message", null)
+                        .WithOne("Nudge")
+                        .HasForeignKey("IceBreaker.Api.Domain.Nudge", "MessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("IceBreaker.Api.Domain.Persona", b =>
                 {
                     b.HasOne("IceBreaker.Api.Domain.PracticeSession", null)
@@ -130,6 +170,11 @@ namespace IceBreaker.Api.Data.Migrations
                         .HasForeignKey("IceBreaker.Api.Domain.Persona", "SessionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("IceBreaker.Api.Domain.Message", b =>
+                {
+                    b.Navigation("Nudge");
                 });
 
             modelBuilder.Entity("IceBreaker.Api.Domain.PracticeSession", b =>

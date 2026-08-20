@@ -88,6 +88,19 @@ public class PracticeSession
         return message;
     }
 
+    /// <summary>
+    /// Attaches a coaching nudge to the given user message in this session (spec 009 §5.1).
+    /// </summary>
+    public Nudge AttachNudgeToMessage(Guid userMessageId, ISet<string> triggerTypes, string explanation, string suggestion)
+    {
+        var message = _messages.SingleOrDefault(m => m.Id == userMessageId)
+            ?? throw new InvalidSessionTransitionException("Message not found in this session.");
+
+        var nudge = Nudge.Create(message.Id, triggerTypes, explanation, suggestion);
+        message.AttachNudge(nudge);
+        return nudge;
+    }
+
     public void EndByUser() => End(SessionEndedBy.User);
 
     public void EndByPersona() => End(SessionEndedBy.Persona);

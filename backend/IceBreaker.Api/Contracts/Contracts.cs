@@ -8,7 +8,9 @@ public record RevealedTraitDto(string Unit, string Label, string Value);
 
 public record PersonaSummaryDto(int TotalTraitUnits, int RemainingHiddenCount, IReadOnlyList<RevealedTraitDto> Revealed);
 
-public record MessageDto(string Sender, string Content, DateTimeOffset SentAt);
+public record NudgeDto(IReadOnlyList<string> TriggerTypes, string Explanation, string Suggestion);
+
+public record MessageDto(string Sender, string Content, DateTimeOffset SentAt, NudgeDto? Nudge);
 
 public record SessionResponse(
     Guid Id,
