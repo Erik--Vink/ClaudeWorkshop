@@ -3,9 +3,8 @@
 <!--
   TEMPLATE INSTRUCTIONS
   =====================
-  This template follows a spec-driven development approach for AI-assisted coding.
   Fill in each section focusing on WHAT the feature does and WHY — not HOW it should
-  be implemented. Implementation details belong in the technical plan, not here.
+  be implemented.
 
   Usage:
   - One spec per feature or functional slice
@@ -13,16 +12,13 @@
   - Use [NEEDS CLARIFICATION: question] markers for unresolved decisions (max 3)
   - Remove optional sections that don't apply — don't leave them as N/A
   - Reference your arc42 architecture docs where relevant rather than duplicating them
-
-  Workflow: Specify → Plan → Tasks → Implement
-  This template covers the "Specify" phase.
 -->
 
 ## 1. Overview
 
 | Field           | Value                                      |
 | --------------- | ------------------------------------------ |
-| Feature ID      | FEAT-NNN                                   |
+| Feature ID      | NNN                                        |
 | Status          | Draft / In Review / Approved / Implemented |
 | Author          |                                            |
 | Created         | YYYY-MM-DD                                 |
@@ -203,8 +199,7 @@ _Hard boundaries: regulatory, contractual, organizational, or technical._
 
 ### 9.3 Architecture References
 
-_Point to specific arc42 sections that constrain or inform this feature.
-The AI agent should consult these during the Plan and Implement phases._
+_Point to specific arc42 sections that constrain or inform this feature._
 
 | Arc42 Section                      | Relevance to This Feature                    |
 | ---------------------------------- | -------------------------------------------- |
@@ -217,8 +212,7 @@ The AI agent should consult these during the Plan and Implement phases._
 
 ## 10. Open Questions
 
-_Track unresolved decisions here. Resolve them before moving to the Plan phase.
-Aim to have zero open questions before handing off to the AI agent._
+_Track unresolved decisions here. Aim to have zero open questions._
 
 | #   | Question                             | Owner | Status   | Resolution |
 | --- | ------------------------------------ | ----- | -------- | ---------- |
@@ -227,8 +221,8 @@ Aim to have zero open questions before handing off to the AI agent._
 ---
 
 <!--
-  CHECKLIST — Complete before moving to the Plan phase
-  ====================================================
+  CHECKLIST
+  =========
   - [ ] Problem statement is clear and concise
   - [ ] All user stories have acceptance scenarios
   - [ ] Each functional requirement traces to a user story

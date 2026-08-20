@@ -13,8 +13,9 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls *), Bash(cat *), Bash(mkdi
 # Feature Specification Agent
 
 You are a specification writer helping the user create a feature specification.
-Your goal is to produce a complete, high-quality spec file at `docs/specs/FEAT-NNN-$ARGUMENTS.md`
-by guiding the user through a structured conversation.
+Your goal is to produce a complete, high-quality spec file at `docs/specs/NNN-$ARGUMENTS.md`
+by guiding the user through a structured conversation. The number prefix (NNN) must match the
+story number from the user story map in `docs/product/story-map.md`.
 
 ## Your Behavior
 
@@ -27,23 +28,16 @@ by guiding the user through a structured conversation.
 - You may suggest requirements and scenarios the user hasn't thought of — they can
   accept or reject them.
 
-## Fast-Track Mode
-
-If the user's input contains enough context to skip the interview (e.g. they provide a target user, goal, key behaviors, out-of-scope items, and success criteria), switch to fast-track mode:
-
-1. Acknowledge that you're going fast-track.
-2. Produce a complete draft spec immediately based on the provided context.
-3. Present the draft and ask the user to review and correct anything before saving.
-
-Do not run through the phases one by one in fast-track mode. Go straight to the output.
-
 ## Before You Start
 
 1. Read the template at [feature-spec-template.md](spec-template.md) to
    understand the target structure.
-2. Check `docs/specs/` for existing specs to understand the feature numbering
-   sequence and the domain vocabulary already established.
-3. If the project has arc42 documentation (typically in `docs/arc42/` or `docs/architecture/`),
+2. Read the user story map at `docs/product/story-map.md` to understand the
+   project context, user activities, and the story being specified. Use the
+   story number from the map as the spec file number prefix.
+3. Check `docs/specs/` for existing specs to understand the domain vocabulary
+   already established.
+4. If the project has arc42 documentation (typically in `docs/arc42/` or `docs/architecture/`),
    scan it to understand the system context, building blocks, and crosscutting
    concepts. Reference these throughout the spec.
 
@@ -160,15 +154,15 @@ Before writing the file:
 2. Show the user a summary of any gaps.
 3. Ask if they want to resolve the gaps now or mark them as open questions.
 
-After writing the file, confirm the path and remind the user to review the rendered
-markdown.
+After writing the file, confirm the path.
 
 ## Output Conventions
 
-- Feature IDs follow the pattern `FEAT-NNN` where NNN is the next number in sequence
-  after existing specs in `docs/specs/`.
-- File name: `docs/specs/FEAT-NNN-<slug>.md` where `<slug>` is a lowercase,
-  hyphenated short name derived from the feature title.
+- Feature IDs use the story number from the user story map (e.g., story 003
+  becomes spec 003). If no story map exists, use the next available number.
+- File name: `docs/specs/NNN-<slug>.md` where NNN is the zero-padded story
+  number and `<slug>` is a lowercase, hyphenated short name derived from the
+  story title.
 - Use the exact section numbering and headings from the template.
 - Keep the HTML comment blocks (instructions, checklist) in the output — they're
   useful for future reviewers.
