@@ -1,4 +1,5 @@
 using IceBreaker.Api.Data;
+using IceBreaker.Api.Llm;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
@@ -9,12 +10,16 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace IceBreaker.Api.Tests;
 
 /// <summary>
-/// Repoints the DbContext at a throwaway, migrated SQLite database per test host,
-/// so endpoint tests exercise real persistence without touching the dev database file.
+/// Repoints the DbContext at a throwaway, migrated SQLite database per test host, and lets
+/// tests swap in a fake <see cref="IPersonaGenerator"/> — the real Foundry client is never
+/// called in any automated test.
 /// </summary>
 public class IceBreakerApiFactory : WebApplicationFactory<Program>
 {
     private readonly SqliteConnection _connection = new("Data Source=:memory:");
+
+    public IPersonaGenerator? PersonaGeneratorOverride { get; set; }
+    public IReplyGenerator? ReplyGeneratorOverride { get; set; }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -26,6 +31,18 @@ public class IceBreakerApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<DbContextOptions<IceBreakerDbContext>>();
             services.AddDbContext<IceBreakerDbContext>(options => options.UseSqlite(_connection));
+
+            if (PersonaGeneratorOverride is not null)
+            {
+                services.RemoveAll<IPersonaGenerator>();
+                services.AddScoped(_ => PersonaGeneratorOverride);
+            }
+
+            if (ReplyGeneratorOverride is not null)
+            {
+                services.RemoveAll<IReplyGenerator>();
+                services.AddScoped(_ => ReplyGeneratorOverride);
+            }
         });
     }
 

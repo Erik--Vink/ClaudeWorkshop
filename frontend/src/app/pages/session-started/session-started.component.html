@@ -1,15 +1,62 @@
 <main class="session-started">
-  @if (notFound()) {
+  @if (status() === 'notFound') {
     <p class="not-found">{{ text.notFound }}</p>
+  } @else if (status() === 'generating') {
+    <p class="hint-text">{{ personaText.generating }}</p>
+  } @else if (status() === 'error') {
+    <div class="error-card">
+      <p class="error-message">{{ personaText.generationError }}</p>
+      <button type="button" class="retry-button" (click)="start()">{{ personaText.retry }}</button>
+    </div>
   } @else {
-    @if (contextLabel(); as label) {
-      <section class="session-card">
-        <span class="session-card__badge">✓</span>
-        <h1>{{ text.heading }}</h1>
-        <p class="session-card__context">
-          {{ text.contextLabel }}: <strong>{{ label }}</strong>
-        </p>
-      </section>
-    }
+    <section class="session-card">
+      <span class="session-card__badge">✓</span>
+      <h1>{{ text.heading }}</h1>
+      <p class="session-card__context">
+        {{ text.contextLabel }}: <strong>{{ contextLabel() }}</strong>
+      </p>
+
+      @if (persona(); as p) {
+        <div class="persona-block">
+          @if (p.revealed.length > 0) {
+            <ul class="revealed-traits">
+              @for (trait of p.revealed; track trackByUnit($index, trait)) {
+                <li><strong>{{ trait.label }}:</strong> {{ trait.value }}</li>
+              }
+            </ul>
+          } @else {
+            <p class="hint-text">{{ personaText.presentHint }}</p>
+          }
+
+          @if (nothingLeft()) {
+            <p class="hint-text">{{ personaText.nothingLeft }}</p>
+          } @else if (p.remainingHiddenCount > 0) {
+            @if (!showHintChoices()) {
+              <button type="button" class="hint-button" (click)="openHintChoices()">
+                {{ personaText.hintButton }}
+              </button>
+            } @else {
+              <div class="hint-choices">
+                <button type="button" [disabled]="hintPending()" (click)="requestHint('all')">
+                  {{ personaText.revealAll }}
+                </button>
+                <button type="button" [disabled]="hintPending()" (click)="requestHint('one')">
+                  {{ personaText.revealOne }}
+                </button>
+                <button type="button" class="cancel-button" (click)="cancelHintChoices()">
+                  {{ personaText.cancel }}
+                </button>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <app-conversation
+        [sessionId]="sessionId"
+        [initialMessages]="sessionMessages()"
+        [initialStatus]="sessionStatus()"
+      />
+    </section>
   }
 </main>

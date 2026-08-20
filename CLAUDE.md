@@ -15,17 +15,17 @@ Because there's no code yet, most work in this repo happens through the custom a
 
 This local scaffold corresponds to the GitHub repo below — use these details instead of re-running repo discovery.
 
-- Owner/repo: `Erik--Vink/icebreaker` (public, personal account, not an org)
-- Clone URL: `https://github.com/Erik--Vink/icebreaker.git`
-- Default branch: `main`
-- Wiki: `https://github.com/Erik--Vink/icebreaker/wiki` (has a `Home` page and a `Workshop-test-page`; wiki content is a separate git repo at `https://github.com/Erik--Vink/icebreaker.wiki.git`)
+- Owner/repo: `Erik--Vink/ClaudeWorkshop` (public, personal account, not an org) — confirmed via `git remote -v`; the repo is 3 commits in ("Initial scaffold", "Setup GH", "Finish lab 2") as of 2026-08-20.
+- Clone URL: `https://github.com/Erik--Vink/ClaudeWorkshop.git`
+- Default branch: `master`
+- Note: `Erik--Vink/icebreaker` was previously (incorrectly) documented here as the repo — it is an empty, unused repo with zero branches/commits. Do not use it. Any issues previously filed there were moved to `ClaudeWorkshop`.
 
 ## Issue tracker
 
 Issues for this project are filed on GitHub via the `github` MCP server (configured in `.mcp.json`, pointed at `https://api.githubcopilot.com/mcp`).
 
-- Repo: `Erik--Vink/icebreaker` (public, personal account)
-- Use `mcp__github__issue_write` with `method: "create"`, `owner: "Erik--Vink"`, `repo: "icebreaker"` to file new issues — no need to ask for owner/repo again.
+- Repo: `Erik--Vink/ClaudeWorkshop` (public, personal account)
+- Use `mcp__github__issue_write` with `method: "create"`, `owner: "Erik--Vink"`, `repo: "ClaudeWorkshop"` to file new issues — no need to ask for owner/repo again.
 
 ## The planning workflow
 

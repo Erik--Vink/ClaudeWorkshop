@@ -1,0 +1,50 @@
+<div class="conversation">
+  @if (messages().length === 0) {
+    <p class="empty-conversation">{{ text.emptyConversation }}</p>
+  } @else {
+    <ul class="message-list">
+      @for (message of messages(); track trackByIndex($index)) {
+        <li
+          class="message"
+          [class.message--user]="message.sender === 'user'"
+          [class.message--persona]="message.sender === 'persona'"
+        >
+          {{ message.content }}
+        </li>
+      }
+    </ul>
+  }
+
+  @if (isCompleted) {
+    <p class="ended-notice">{{ text.endedNotice }}</p>
+  } @else {
+    <div class="composer">
+      <textarea
+        class="composer__input"
+        [placeholder]="text.composerPlaceholder"
+        [value]="draft()"
+        (input)="updateDraft($any($event.target).value)"
+        [disabled]="sendPending()"
+      ></textarea>
+
+      @if (failedContent()) {
+        <div class="send-failed">
+          <span>{{ text.sendFailed }}</span>
+          <button type="button" (click)="retryFailed()">{{ text.retryButton }}</button>
+        </div>
+      }
+
+      <div class="composer__actions">
+        <button
+          type="button"
+          class="send-button"
+          [disabled]="!draft().trim() || sendPending()"
+          (click)="send()"
+        >
+          {{ text.sendButton }}
+        </button>
+        <button type="button" class="end-button" (click)="end()">{{ text.endButton }}</button>
+      </div>
+    </div>
+  }
+</div>

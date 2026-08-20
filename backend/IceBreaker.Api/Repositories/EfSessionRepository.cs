@@ -14,5 +14,11 @@ public class EfSessionRepository(IceBreakerDbContext dbContext) : ISessionReposi
     }
 
     public Task<PracticeSession?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
-        dbContext.Sessions.FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+        dbContext.Sessions
+            .Include(s => s.Persona)
+            .Include(s => s.Messages)
+            .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
+
+    public Task UpdateAsync(PracticeSession session, CancellationToken cancellationToken = default) =>
+        dbContext.SaveChangesAsync(cancellationToken);
 }

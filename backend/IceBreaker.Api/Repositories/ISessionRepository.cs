@@ -7,4 +7,6 @@ public interface ISessionRepository
     Task<PracticeSession> CreateAsync(PracticeSession session, CancellationToken cancellationToken = default);
 
     Task<PracticeSession?> FindByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+    Task UpdateAsync(PracticeSession session, CancellationToken cancellationToken = default);
 }

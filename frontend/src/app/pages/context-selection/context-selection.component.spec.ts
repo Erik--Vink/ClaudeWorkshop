@@ -65,6 +65,7 @@ describe('ContextSelectionComponent', () => {
       context: 'feestje',
       status: 'draft',
       createdAt: '2026-08-20T00:00:00Z',
+      messages: [],
     };
     sessionApiSpy.createSession.and.returnValue(of(created));
 

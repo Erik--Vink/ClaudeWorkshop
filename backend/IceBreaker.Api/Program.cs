@@ -1,6 +1,7 @@
 using IceBreaker.Api.Data;
 using IceBreaker.Api.Domain;
 using IceBreaker.Api.Endpoints;
+using IceBreaker.Api.Llm;
 using IceBreaker.Api.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,6 +17,19 @@ builder.Services.AddDbContext<IceBreakerDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("IceBreaker")));
 
 builder.Services.AddScoped<ISessionRepository, EfSessionRepository>();
+
+builder.Services.Configure<FoundryOptions>(builder.Configuration.GetSection("Foundry"));
+
+if (!string.IsNullOrWhiteSpace(builder.Configuration["Foundry:ApiKey"]))
+{
+    builder.Services.AddScoped<IPersonaGenerator, FoundryPersonaGenerator>();
+    builder.Services.AddScoped<IReplyGenerator, FoundryReplyGenerator>();
+}
+else
+{
+    builder.Services.AddScoped<IPersonaGenerator, StubPersonaGenerator>();
+    builder.Services.AddScoped<IReplyGenerator, StubReplyGenerator>();
+}
 
 builder.Services.AddCors(options =>
 {

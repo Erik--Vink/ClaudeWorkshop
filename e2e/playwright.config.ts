@@ -3,10 +3,17 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
+  // Kept low: several tests now trigger real Foundry/Claude calls when Foundry credentials
+  // are configured locally, and hammering the API with many parallel workers is slow/costly.
+  workers: 3,
   use: {
     baseURL: 'http://localhost:4200',
     trace: 'on-first-retry',
     channel: 'chrome',
+    actionTimeout: 15_000,
+  },
+  expect: {
+    timeout: 15_000,
   },
   webServer: [
     {

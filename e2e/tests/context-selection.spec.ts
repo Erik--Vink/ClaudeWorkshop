@@ -17,7 +17,7 @@ test.describe('Choose a social context (spec 001)', () => {
     await page.getByRole('button', { name: 'Sessie starten' }).click();
 
     await expect(page).toHaveURL(/\/oefensessie\/[0-9a-f-]+$/);
-    await expect(page.getByText('Sessie gestart')).toBeVisible();
+    await expect(page.getByText('Sessie gestart')).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText('Feestje', { exact: true })).toBeVisible();
   });
 
