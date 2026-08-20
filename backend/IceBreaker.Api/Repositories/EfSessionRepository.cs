@@ -17,6 +17,7 @@ public class EfSessionRepository(IceBreakerDbContext dbContext) : ISessionReposi
         dbContext.Sessions
             .Include(s => s.Persona)
             .Include(s => s.Messages)
+            .ThenInclude(m => m.Nudge)
             .FirstOrDefaultAsync(s => s.Id == id, cancellationToken);
 
     public Task UpdateAsync(PracticeSession session, CancellationToken cancellationToken = default) =>

@@ -20,6 +20,7 @@ public class IceBreakerApiFactory : WebApplicationFactory<Program>
 
     public IPersonaGenerator? PersonaGeneratorOverride { get; set; }
     public IReplyGenerator? ReplyGeneratorOverride { get; set; }
+    public INudgeEvaluator? NudgeEvaluatorOverride { get; set; }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -42,6 +43,12 @@ public class IceBreakerApiFactory : WebApplicationFactory<Program>
             {
                 services.RemoveAll<IReplyGenerator>();
                 services.AddScoped(_ => ReplyGeneratorOverride);
+            }
+
+            if (NudgeEvaluatorOverride is not null)
+            {
+                services.RemoveAll<INudgeEvaluator>();
+                services.AddScoped(_ => NudgeEvaluatorOverride);
             }
         });
     }

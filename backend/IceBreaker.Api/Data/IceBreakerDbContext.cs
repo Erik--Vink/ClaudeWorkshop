@@ -11,6 +11,7 @@ public class IceBreakerDbContext(DbContextOptions<IceBreakerDbContext> options) 
     public DbSet<PracticeSession> Sessions => Set<PracticeSession>();
     public DbSet<Persona> Personas => Set<Persona>();
     public DbSet<Message> Messages => Set<Message>();
+    public DbSet<Nudge> Nudges => Set<Nudge>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -116,6 +117,28 @@ public class IceBreakerDbContext(DbContextOptions<IceBreakerDbContext> options) 
             entity.Property(m => m.SentAt).IsRequired();
 
             entity.HasIndex(m => new { m.SessionId, m.SentAt });
+
+            entity.HasOne(m => m.Nudge)
+                .WithOne()
+                .HasForeignKey<Nudge>(n => n.MessageId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<Nudge>(entity =>
+        {
+            entity.ToTable("Nudges");
+            entity.HasKey(n => n.Id);
+            // Same fixup reasoning as Persona.Id/PracticeSession.Id/Message.Id above.
+            entity.Property(n => n.Id).ValueGeneratedNever();
+            entity.Property(n => n.Explanation).IsRequired();
+            entity.Property(n => n.Suggestion).IsRequired();
+            entity.Property(n => n.CreatedAt).IsRequired();
+
+            entity.Property(n => n.TriggerTypes)
+                .HasConversion(stringSetConverter, stringSetComparer)
+                .IsRequired();
+
+            entity.HasIndex(n => n.MessageId).IsUnique();
         });
     }
 }

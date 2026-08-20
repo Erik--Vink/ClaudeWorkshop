@@ -145,4 +145,27 @@ public class PracticeSessionTests
 
         Assert.Throws<InvalidSessionTransitionException>(() => session.AddUserMessage("Nog iets?"));
     }
+
+    [Fact]
+    public void AttachNudgeToMessage_AttachesNudgeToTheGivenUserMessage()
+    {
+        var session = CreateActiveSession();
+        var userMessage = session.AddUserMessage("Hoe gaat het?");
+        session.AddPersonaMessage("Prima.");
+
+        var nudge = session.AttachNudgeToMessage(
+            userMessage.Id, new HashSet<string> { NudgeTriggerType.VlakkeVraag }, "uitleg", "advies");
+
+        Assert.Same(nudge, session.Messages.Single(m => m.Id == userMessage.Id).Nudge);
+    }
+
+    [Fact]
+    public void AttachNudgeToMessage_WithUnknownMessageId_Throws()
+    {
+        var session = CreateActiveSession();
+        session.AddUserMessage("Hoi!");
+
+        Assert.Throws<InvalidSessionTransitionException>(() => session.AttachNudgeToMessage(
+            Guid.NewGuid(), new HashSet<string> { NudgeTriggerType.VlakkeVraag }, "uitleg", "advies"));
+    }
 }

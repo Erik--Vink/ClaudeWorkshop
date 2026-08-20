@@ -126,6 +126,7 @@ public static class SessionEndpoints
             SendMessageRequest request,
             ISessionRepository repository,
             IReplyGenerator generator,
+            INudgeEvaluator nudgeEvaluator,
             IOptions<FoundryOptions> foundryOptions,
             CancellationToken cancellationToken) =>
         {
@@ -147,7 +148,7 @@ public static class SessionEndpoints
                     statusCode: StatusCodes.Status409Conflict);
             }
 
-            session.AddUserMessage(request.Content);
+            var userMessage = session.AddUserMessage(request.Content);
 
             try
             {
@@ -160,6 +161,23 @@ public static class SessionEndpoints
                 if (reply.EndsConversation)
                 {
                     session.EndByPersona();
+                }
+
+                // Spec 009 NFR-001: nudge evaluation fails silently, never retried, and must
+                // never block or delay the persona's reply above — it only runs after that
+                // reply already succeeded, and any failure here is swallowed without affecting it.
+                try
+                {
+                    var nudgeEvaluation = await nudgeEvaluator.EvaluateAsync(session.Persona!, session.Messages, cancellationToken);
+                    if (nudgeEvaluation is not null)
+                    {
+                        session.AttachNudgeToMessage(
+                            userMessage.Id, nudgeEvaluation.TriggerTypes, nudgeEvaluation.Explanation, nudgeEvaluation.Suggestion);
+                    }
+                }
+                catch (Exception)
+                {
+                    // Intentionally swallowed — no retry, no error surfaced (spec 009 EC-1).
                 }
 
                 await repository.UpdateAsync(session, cancellationToken);
@@ -209,7 +227,10 @@ public static class SessionEndpoints
         session.EndedBy?.ToString().ToLowerInvariant(),
         session.EndedAt,
         session.Messages.Select(m => new MessageDto(
-            m.Sender.ToString().ToLowerInvariant(), m.Content, m.SentAt)).ToList());
+            m.Sender.ToString().ToLowerInvariant(),
+            m.Content,
+            m.SentAt,
+            m.Nudge is null ? null : new NudgeDto(m.Nudge.TriggerTypes.ToList(), m.Nudge.Explanation, m.Nudge.Suggestion))).ToList());
 
     private static PersonaSummaryDto ToPersonaSummary(Persona persona)
     {

@@ -30,5 +30,6 @@ export const NL = {
     sendFailed: 'Versturen mislukt.',
     retryButton: 'Opnieuw versturen',
     emptyConversation: 'Stuur het eerste bericht om het gesprek te starten.',
+    nudgeTitle: 'Coaching tip',
   },
 };
