@@ -1,0 +1,15 @@
+<main class="session-started">
+  @if (notFound()) {
+    <p class="not-found">{{ text.notFound }}</p>
+  } @else {
+    @if (contextLabel(); as label) {
+      <section class="session-card">
+        <span class="session-card__badge">✓</span>
+        <h1>{{ text.heading }}</h1>
+        <p class="session-card__context">
+          {{ text.contextLabel }}: <strong>{{ label }}</strong>
+        </p>
+      </section>
+    }
+  }
+</main>

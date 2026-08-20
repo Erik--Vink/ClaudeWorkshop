@@ -1,3 +1,22 @@
 .claude/settings.local.json
 .env
 .env.*
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+backend/**/appsettings.*.local.json
+backend/IceBreaker.Api/icebreaker.db
+backend/IceBreaker.Api/icebreaker.db-shm
+backend/IceBreaker.Api/icebreaker.db-wal
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+e2e/node_modules/
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
+

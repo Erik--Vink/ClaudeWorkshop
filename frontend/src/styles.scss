@@ -1,0 +1,55 @@
+:root {
+  --color-primary: #ff6b5b;
+  --color-primary-dark: #e6503f;
+  --color-primary-tint: #fff1ef;
+  --color-accent: #2f7d7a;
+  --color-ink: #26282b;
+  --color-ink-muted: #6b7075;
+  --color-surface: #ffffff;
+  --color-canvas: #faf7f5;
+  --color-border: #e6e1de;
+  --color-danger: #c53030;
+  --color-danger-tint: #fdecec;
+
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(38, 40, 43, 0.06);
+  --shadow-md: 0 6px 20px rgba(38, 40, 43, 0.08);
+
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 var(--space-2);
+}
+
+button {
+  font-family: inherit;
+}

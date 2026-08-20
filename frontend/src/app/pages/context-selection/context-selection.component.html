@@ -1,0 +1,44 @@
+<main class="context-selection">
+  <h1>{{ text.title }}</h1>
+
+  @if (loading()) {
+    <p class="hint-text">{{ text.loading }}</p>
+  } @else if (contexts().length === 0) {
+    <p class="empty-state">{{ text.emptyState }}</p>
+  } @else {
+    <ul class="context-list">
+      @for (context of contexts(); track context.key) {
+        <li>
+          <label class="context-card" [class.selected]="selectedKey() === context.key">
+            <input
+              type="radio"
+              name="context"
+              class="context-card__input"
+              [value]="context.key"
+              [checked]="selectedKey() === context.key"
+              (change)="select(context.key)"
+            />
+            <span class="context-card__indicator" aria-hidden="true"></span>
+            <span class="context-card__body">
+              <span class="context-label">{{ context.label }}</span>
+              <span class="context-description">{{ context.description }}</span>
+            </span>
+          </label>
+        </li>
+      }
+    </ul>
+
+    @if (validationError()) {
+      <p class="validation-message" role="alert">{{ text.validationMessage }}</p>
+    }
+
+    <button
+      type="button"
+      class="confirm-button"
+      [disabled]="!selectedKey() || submitting()"
+      (click)="confirm()"
+    >
+      {{ text.confirmButton }}
+    </button>
+  }
+</main>
